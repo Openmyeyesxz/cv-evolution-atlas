@@ -1,37 +1,41 @@
-# CV Evolution Atlas · 计算机视觉进化图谱
+<div align="center">
+  <p><a href="README.md">English</a> · <strong>简体中文</strong></p>
+  <p><a href="https://cv-evolution-atlas.pages.dev/?lang=zh-CN"><img src="images/cv-atlas-dark.png" width="245" alt="CV Evolution Atlas 计算机视觉进化图谱" /></a></p>
+  <p><strong>从论文到模型，追溯计算机视觉的演变</strong></p>
+  <p>
+    <a href="https://cv-evolution-atlas.pages.dev/?lang=zh-CN"><strong>打开图谱 ↗</strong></a> ·
+    <a href="https://cv-evolution-atlas.pages.dev/?lang=zh-CN#compare/yolo/detr">框架对照</a> ·
+    <a href="https://cv-evolution-atlas.pages.dev/?lang=zh-CN#papers">论文库</a>
+  </p>
+</div>
 
-[English](README.md) · **简体中文**
+<p align="center">
+  <a href="https://cv-evolution-atlas.pages.dev/?lang=zh-CN&amp;theme=dark"><img src="images/atlas-dark-zh.png" width="860" alt="深色模式下的计算机视觉进化树。八个色系对应八个领域，向外展开为 45 条技术路线，下方是 2012 至 2026 年的时间刻度。" /></a>
+</p>
 
-[**打开交互图谱 ↗**](https://cv-evolution-atlas.pages.dev/?lang=zh-CN)　·　[领域年表](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#timeline/detection)　·　[框架对照](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#compare/yolo/detr)　·　[论文与模型](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#papers)
+## 从哪里开始
 
-目标检测怎样从候选区域走到可学习的查询？特征金字塔为什么会出现在不同模型里？从一篇论文出发，沿连线追溯设计来源，再把两个模型放在一起，逐层查看改动。
+- **[展开 45 条技术路线](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#map/routes)**，浏览 8 个领域的 505 篇论文和 2 项软件发布。
+- **[沿着目标检测年表](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#timeline/detection)**，从候选区域一路读到目标查询，了解每次改进解决了什么问题。
+- **[追溯 DETR 的谱系](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#map/node/detr)**，悬停在连线上查看设计的沿用与改动。全图整理了 812 条关系，虚线表示对照。
+- **[拆开 BiFPN](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#modules/bifpn?model=efficientdet&compare=1)**，查看它的来源和采用它的模型。图谱收录的 444 个模块都可独立查看。
+- **[核对评测结果](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#bench/detection)**，查看数据集、指标和测试条件，再回到论文原文查证。
 
-图谱覆盖 **8 个领域**和 [45 条技术路线](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#map/routes)，收录 505 篇论文和 2 项软件发布，并整理了 812 条技术关系和 444 个模块节点。
+## 并排看两个模型
 
-[![八个视觉领域从中心展开，外圈标记代码与权重](images/atlas-zh.png)](https://cv-evolution-atlas.pages.dev/?lang=zh-CN)
+[打开 YOLOv8 和 YOLOv10 的同层对照](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#compare/yolov8/yolov10?layer=0&step=s32.unit)。两边都先按通道分流，最后再把特征拼接起来。中间的计算有什么不同？
 
-## 从一个问题开始
+<p align="center">
+  <a href="https://cv-evolution-atlas.pages.dev/?lang=zh-CN&amp;theme=dark#compare/yolov8/yolov10?layer=0&amp;step=s32.unit"><img src="images/compare-zh.png" width="860" alt="YOLOv8 与 YOLOv10 在步幅 32 处的对照。两图对齐展示 Bottleneck 和 CIB，赭色线表示旁路连接。" /></a>
+</p>
 
-| 想了解什么 | 从哪里看 |
-| --- | --- |
-| 目标检测经历了哪些关键变化？ | 打开[目标检测年表](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#timeline/detection)，先看主线，再选一条路线，了解每篇论文解决的问题。 |
-| 后来的模型借鉴了 ViT 的哪些设计？ | [聚焦 ViT](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#map/node/vit)，悬停在连线上查看具体改动。箭头从技术来源指向使用方。 |
-| 多尺度特征融合是怎么演化的？ | [追溯 BiFPN](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#modules/bifpn?model=efficientdet&compare=1)，对照上游结构，再查看采用它的模型。 |
-| 视频模型如何处理运动？ | [并排看 SlowFast 与 TimeSformer](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#compare/slowfast/timesformer)，跟随两种架构中的时间信息流。 |
-
-## 并排读两张网络图
-
-在 [YOLOv8 和 YOLOv10 的同尺度主干对照](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#compare/yolov8/yolov10?layer=0&step=s32.unit)里，两边都先按通道分流，再把特征拼回去。点开任一侧的 **Bottleneck** 或 **CIB**，就能同步查看两边的内部变换。赭色线表示绕过中间模块的连接。
-
-[![深色模式下对照 YOLOv8 的 C2f 和 YOLOv10 的 C2fCIB](images/compare-zh.png)](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#compare/yolov8/yolov10?layer=0&step=s32.unit)
+- 点击 **Bottleneck** 或 **CIB**，两张图会同步展开。悬停在一层上，另一侧的对应层会一起高亮，并显示设计差异与取舍。
+- 点击任一模型名即可更换对照对象。也可以试试 [SlowFast 与 TimeSformer](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#compare/slowfast/timesformer)，看两种视频模型如何捕捉运动。
 
 ## 阅读与分享
 
-- 右上角可切换简体中文与英文，或切换深浅主题。浏览器会记住选择。
-- 按 **Ctrl / ⌘ K** 查找论文、模块、作者或路线。复制地址栏链接可以分享当前展开的层级。
-- 年表按发表时间排列，技术关系图中的虚线表示对照。[评测记录](https://cv-evolution-atlas.pages.dev/?lang=zh-CN#bench/detection)附有论文出处和对应的评测条件。
-- 收藏与已读记录保存在当前浏览器中。
+- 按 <kbd>Ctrl</kbd> + <kbd>K</kbd> 或 <kbd>⌘</kbd> + <kbd>K</kbd> 搜索论文、作者、模块或技术路线。
+- 右上角可以切换中英文和[浅色](https://cv-evolution-atlas.pages.dev/?lang=zh-CN&theme=light)或[深色](https://cv-evolution-atlas.pages.dev/?lang=zh-CN&theme=dark)主题。偏好设置、收藏和阅读进度都保存在当前浏览器中。
+- 复制地址栏链接即可分享当前视图，包括已经展开的层级。
 
-## 补充与勘误
-
-发现缺少的论文或需要修正的连线，欢迎[提交 Issue](https://github.com/Openmyeyesxz/cv-evolution-atlas/issues/new)。请附上图谱链接、涉及的方法，以及可供核对的论文小节、图号或实现。
+发现缺少的论文或需要修正的连线，欢迎[提交 Issue](https://github.com/Openmyeyesxz/cv-evolution-atlas/issues/new)。请附上图谱链接和可供核对的论文、图号或实现。
