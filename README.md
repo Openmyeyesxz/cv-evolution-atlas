@@ -1,30 +1,37 @@
-# CV Evolution Atlas · 计算机视觉进化图谱
+# CV Evolution Atlas
 
-**[打开交互图谱 ↗](https://cv-evolution-atlas.pages.dev/)**　·　[领域年表](https://cv-evolution-atlas.pages.dev/#timeline/detection)　·　[框架对照](https://cv-evolution-atlas.pages.dev/#compare/yolo/detr)　·　[论文与模型](https://cv-evolution-atlas.pages.dev/#papers)
+**English** · [简体中文](README.zh-CN.md)
 
-从一个模型出发，沿着分支找到它借鉴的论文、沿用的模块和后续的改进。CV Atlas 收录 8 个视觉领域、45 条技术路线和 507 项工作。
+[**Explore the atlas ↗**](https://cv-evolution-atlas.pages.dev/?lang=en)　·　[Timeline](https://cv-evolution-atlas.pages.dev/?lang=en#timeline/detection)　·　[Compare models](https://cv-evolution-atlas.pages.dev/?lang=en#compare/yolo/detr)　·　[Paper library](https://cv-evolution-atlas.pages.dev/?lang=en#papers)
 
-[![视觉进化树，八个领域从中心向外展开，外圈标出代码与模型权重](images/atlas.png)](https://cv-evolution-atlas.pages.dev/)
+How did object detection move from region proposals to learned queries? Why do so many models share a feature pyramid? Follow the papers, inspect the connections, and open two architectures side by side.
 
-## 从一个问题开始
+The atlas covers **505 papers and 2 software releases** across 8 fields and [45 research branches](https://cv-evolution-atlas.pages.dev/?lang=en#map/routes). It traces 812 relationships and 444 modules.
 
-| 想了解什么 | 从哪里看 |
+[![The computer vision tree with eight color-coded fields and rings for code and model weights](images/atlas.png)](https://cv-evolution-atlas.pages.dev/?lang=en)
+
+## Start with a question
+
+| Question | Where to look |
 | --- | --- |
-| 目标检测为什么会出现不同的技术路线？ | [展开检测分支](https://cv-evolution-atlas.pages.dev/#map/detection)，选一条路线，再到年表查看关键论文。 |
-| ViT 和哪些工作有直接联系？ | [聚焦 ViT](https://cv-evolution-atlas.pages.dev/#map/node/vit)，悬停在连线上查看继承、借鉴与改进。 |
-| 不同模型怎样融合多尺度特征？ | [查看 BiFPN 谱系](https://cv-evolution-atlas.pages.dev/#modules/bifpn?model=efficientdet&compare=1)，追溯模块来源和采用它的模型。 |
-| 视频里的时间信息是怎么建模的？ | [并排看 SlowFast 与 TimeSformer](https://cv-evolution-atlas.pages.dev/#compare/slowfast/timesformer)，展开同一环节，观察两边的数据流。 |
+| How did object detectors change? | [Open the detection timeline](https://cv-evolution-atlas.pages.dev/?lang=en#timeline/detection). Switch from landmarks to a single branch and follow the problem each paper tackled. |
+| What did later models borrow from ViT? | [Focus on ViT](https://cv-evolution-atlas.pages.dev/?lang=en#map/node/vit). Hover over an edge to see what changed. Arrows point from the earlier design to the model that uses it. |
+| How did feature pyramids evolve? | [Trace BiFPN](https://cv-evolution-atlas.pages.dev/?lang=en#modules/bifpn?model=efficientdet&compare=1). Inspect its inputs, compare it with a predecessor, and see which models use it. |
+| How do video models represent motion? | [Compare SlowFast and TimeSformer](https://cv-evolution-atlas.pages.dev/?lang=en#compare/slowfast/timesformer). Follow time through two different architectures. |
 
-## 沿着连线读网络结构
+## Read two networks together
 
-在 [YOLOv8 与 YOLOv10 的主干对照](https://cv-evolution-atlas.pages.dev/#compare/yolov8/yolov10?layer=0&step=s32.unit)中，两侧都先分流，再拼接。点开左侧的 Bottleneck 或右侧的 CIB，就能同时查看两种内部变换。赭色线标出跨层连接。
+[Open YOLOv8 and YOLOv10 at the same feature scale](https://cv-evolution-atlas.pages.dev/?lang=en#compare/yolov8/yolov10?layer=0&step=s32.unit). Both paths split the input channels and concatenate features later. Select **Bottleneck** or **CIB** to expand both diagrams and see where the internal operations differ. The rust-colored lines trace bypass connections.
 
-[![YOLOv8 和 YOLOv10 的分流、内部变换与特征拼接对照](images/compare.png)](https://cv-evolution-atlas.pages.dev/#compare/yolov8/yolov10?layer=0&step=s32.unit)
+[![Aligned diagrams of the YOLOv8 C2f block and the YOLOv10 C2fCIB block in dark mode](images/compare.png)](https://cv-evolution-atlas.pages.dev/?lang=en#compare/yolov8/yolov10?layer=0&step=s32.unit)
 
-用 **Ctrl / ⌘ K** 搜索论文或模块。复制地址栏链接可以分享当前视图，收藏和已读记录保存在当前浏览器中。
+## Reading and sharing
 
-## 资料与勘误
+- Use the controls in the upper right to switch between English and Simplified Chinese or change the color theme. The browser remembers these settings.
+- Press **Ctrl / ⌘ K** to find a paper, module, author, or branch. Copy the address to share a diagram at its current level of detail.
+- The timeline shows publication order. Dashed lines in the relationship view indicate comparisons. Each [benchmark entry](https://cv-evolution-atlas.pages.dev/?lang=en#bench/detection) links to the paper and its evaluation setup.
+- Bookmarks and reading progress stay in your browser.
 
-论文条目附有原文和可用的项目链接。图中连线表示有资料支持的技术关系，发表顺序本身不代表继承。查看[评测结果](https://cv-evolution-atlas.pages.dev/#bench/detection)时，请留意数据集、模型配置和评价指标。
+## Corrections
 
-发现遗漏或有疑问的连线，欢迎[提交 Issue](https://github.com/Openmyeyesxz/cv-evolution-atlas/issues/new)，附上图谱链接、涉及的方法和原文依据。
+To suggest a missing paper or flag a connection, [open an issue](https://github.com/Openmyeyesxz/cv-evolution-atlas/issues/new). Include the atlas link, the methods involved, and a paper section, figure, or implementation that supports the change.
